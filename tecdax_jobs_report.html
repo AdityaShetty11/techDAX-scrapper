@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TecDAX Jobs Report V3 — 2026-04-30 21:00</title>
+<style>
+  :root {
+    --bg: #0f172a; --sidebar: #1e293b; --accent: #6366f1; --accent2: #22d3ee;
+    --text: #1e293b; --muted: #64748b; --border: #e2e8f0;
+    --green: #22c55e; --orange: #f59e0b; --red: #ef4444; --blue: #3b82f6;
+    --purple: #7c3aed;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+         background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+  .sidebar { width: 260px; background: var(--sidebar); color: #e2e8f0; padding: 32px 20px;
+              position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto;
+              display: flex; flex-direction: column; gap: 20px; }
+  .sidebar h2 { font-size: 18px; color: var(--accent2); font-weight: 700; }
+  .sidebar p { font-size: 12px; color: #94a3b8; line-height: 1.5; }
+  .nav-item { display: block; padding: 9px 14px; border-radius: 8px; color: #cbd5e1;
+               text-decoration: none; font-size: 13px; transition: background .2s; }
+  .nav-item:hover { background: #334155; color: #fff; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-box { background: #0f172a; border-radius: 10px; padding: 12px; text-align: center; }
+  .stat-box .num { font-size: 26px; font-weight: 800; color: var(--accent2); }
+  .stat-box .lbl { font-size: 10px; color: #64748b; margin-top: 2px; text-transform: uppercase; }
+  .legend { background: #0f172a; border-radius: 10px; padding: 12px; }
+  .legend p { font-size: 11px; color: #94a3b8; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #cbd5e1; margin-bottom: 4px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .main { margin-left: 260px; flex: 1; padding: 40px; background: #f8fafc; min-height: 100vh; }
+  h1 { font-size: 28px; font-weight: 800; margin-bottom: 4px; color: var(--bg); }
+  .subtitle { color: var(--muted); margin-bottom: 32px; font-size: 14px; }
+  section { margin-bottom: 52px; }
+  section > h2 { font-size: 20px; font-weight: 700; margin-bottom: 16px;
+                  border-left: 4px solid var(--accent); padding-left: 12px; color: var(--bg); }
+  .cv-card { background: var(--bg); color: #e2e8f0; border-radius: 16px; padding: 28px;
+              display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .cv-card h3 { color: var(--accent2); font-size: 22px; grid-column: 1/-1; }
+  .cv-section label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em;
+                       color: #64748b; display: block; margin-bottom: 4px; }
+  .cv-section p { font-size: 14px; color: #e2e8f0; line-height: 1.6; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tag { background: #1e3a5f; color: #93c5fd; font-size: 12px; padding: 3px 10px; border-radius: 20px; }
+  .table-wrap { overflow-x: auto; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; }
+  th { background: var(--bg); color: #e2e8f0; padding: 11px 14px; text-align: left;
+        font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f1f5f9; }
+  td a { color: var(--accent); text-decoration: none; word-break: break-all; }
+  .status-badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .status-success { background: #dcfce7; color: #166534; }
+  .status-blocked { background: #fee2e2; color: #991b1b; }
+  .status-partial { background: #fef9c3; color: #713f12; }
+  .status-no-listings { background: #f3f4f6; color: #374151; }
+  .status-robotstxt-restricted { background: #dbeafe; color: #1e3a8a; }
+  .status-unknown { background: #f3f4f6; color: #374151; }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+  .job-card { background: #fff; border-radius: 14px; padding: 22px;
+               box-shadow: 0 2px 8px rgba(0,0,0,.07); transition: transform .2s, box-shadow .2s;
+               border: 1px solid var(--border); }
+  .job-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .job-card-header { display: flex; justify-content: space-between; align-items: flex-start;
+                      gap: 12px; margin-bottom: 10px; }
+  .company-name { font-size: 11px; color: var(--muted); font-weight: 600;
+                   text-transform: uppercase; letter-spacing: .05em; }
+  .job-title { font-size: 15px; font-weight: 700; color: var(--bg); margin-top: 4px; line-height: 1.3; }
+  .score-badge { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center;
+                  justify-content: center; color: #fff; font-weight: 800; font-size: 14px; flex-shrink: 0; }
+  .job-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px;
+               color: var(--muted); margin-bottom: 10px; }
+  .progress-bar-wrap { background: #e2e8f0; border-radius: 99px; height: 5px;
+                        margin-bottom: 12px; overflow: hidden; }
+  .progress-bar { height: 100%; border-radius: 99px; }
+  .skills-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .skill-tag { background: #ede9fe; color: #4c1d95; font-size: 11px;
+                padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+  .snippet { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+  .why-match { font-size: 12px; color: #166534; margin-bottom: 6px; }
+  .breakdown { display: flex; flex-wrap: wrap; gap: 6px; font-size: 10px;
+                color: #64748b; margin-bottom: 10px; background:#f8fafc;
+                padding: 6px 10px; border-radius: 6px; }
+  .breakdown span { white-space: nowrap; }
+  .breakdown .mult { font-weight: 700; color: var(--accent); }
+  .apply-btn { display: inline-block; background: var(--accent); color: #fff;
+                padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 600;
+                text-decoration: none; transition: background .2s; }
+  .apply-btn:hover { background: #4f46e5; }
+  .badge { padding: 2px 8px; border-radius: 12px; font-size: 10px; font-weight: 700; }
+  .badge-mandatory { background: #fef08a; color: #713f12; }
+  .badge-werkstudent { background: #bbf7d0; color: #14532d; }
+  .badge-internship { background: #bfdbfe; color: #1e3a8a; }
+  .badge-thesis { background: #e9d5ff; color: #581c87; }
+  .badge-junior { background: #f3f4f6; color: #374151; }
+  .clf-badge { padding: 2px 8px; border-radius: 12px; font-size: 10px; font-weight: 700; }
+  .clf-strong-fit { background: #dcfce7; color: #166534; }
+  .clf-possible-fit { background: #fef9c3; color: #713f12; }
+  .clf-reject { background: #fee2e2; color: #991b1b; }
+  .tier-block { margin-bottom: 32px; }
+  .tier-header { padding: 12px 16px; margin-bottom: 16px; background: #fff;
+                  border-radius: 8px; display: flex; align-items: center;
+                  justify-content: space-between; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  .tier-header h3 { font-size: 16px; font-weight: 700; }
+  .tier-count { font-size: 12px; color: var(--muted); background: #f1f5f9;
+                 padding: 3px 10px; border-radius: 20px; }
+  .search-bar { display: grid; grid-template-columns: minmax(200px, 1fr) 160px 220px; gap: 10px; margin-bottom: 14px; }
+  .search-bar input, .search-bar select {
+    padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px;
+    font-size: 13px; outline: none; background: #fff; }
+  .search-bar input:focus, .search-bar select:focus {
+    border-color: var(--accent); box-shadow: 0 0 0 3px rgba(99,102,241,.15); }
+  .mini-link { color: var(--accent); font-size: 11px; font-weight: 600; text-decoration: none; }
+  .rej-section { background: #fff; border-radius: 12px; padding: 20px;
+                  margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  .rej-section h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--bg); }
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 20px; }
+    .cv-card { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .search-bar { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div>
+    <h2>TecDAX Jobs V3</h2>
+    <p>Generated 2026-04-30 21:00</p>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-box"><div class="num">30</div><div class="lbl">Companies</div></div>
+    <div class="stat-box"><div class="num">26</div><div class="lbl">Scraped</div></div>
+    <div class="stat-box"><div class="num">233</div><div class="lbl">Raw Jobs</div></div>
+    <div class="stat-box"><div class="num">10</div><div class="lbl">Matches</div></div>
+  </div>
+  <div>
+    <a class="nav-item" href="#cv">CV Profile</a>
+    <a class="nav-item" href="#status">Scraping Status</a>
+    <a class="nav-item" href="#shortlist">Priority Shortlist</a>
+    <a class="nav-item" href="#matched">All Matched (10)</a>
+    <a class="nav-item" href="#rejected">Rejected Summary</a>
+    <a class="nav-item" href="#all">All Jobs (25)</a>
+  </div>
+  <div class="legend">
+    <p>Score Key</p>
+    <div class="legend-item"><div class="legend-dot" style="background:#7c3aed"></div> 110+ Exceptional</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div> 80–109 Very Good</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div> 60–79 Good</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div> 45–59 Acceptable</div>
+  </div>
+  <div>
+    <p>Candidate: <strong style="color:#e2e8f0">Aditya Shetty</strong></p>
+    <p>Hof, Germany</p>
+    <p style="margin-top:4px">Master&#x27;s Student — Werkstudent / Internship / Mandatory Internship / Thesis</p>
+  </div>
+</nav>
+
+<main class="main">
+  <h1>TecDAX Career Portal Report <span style="font-size:14px;color:#6366f1;vertical-align:middle">V3</span></h1>
+  <p class="subtitle">Automated job scrape &amp; CV match · Score threshold ≥45 · Max score 190 (100 base × 1.5 type × 1.25 location) · 2026-04-30 21:00</p>
+
+  <!-- §1 CV Summary -->
+  <section id="cv">
+    <h2>§1 — Candidate Profile</h2>
+    <div class="cv-card">
+      <h3>Aditya Shetty</h3>
+      <div class="cv-section">
+        <label>Location</label>
+        <p>Hof, Germany</p>
+      </div>
+      <div class="cv-section">
+        <label>Status &amp; Open To</label>
+        <p>Master&#x27;s Student — Werkstudent / Internship / Mandatory Internship / Thesis</p>
+      </div>
+      <div class="cv-section">
+        <label>Education</label>
+        <p>M.Sc Software Engineering for Industrial Applications, Hof University of Applied Sciences (Oct 2025–Present)
+B.Eng Computer Science &amp; Engineering, VTU India (2015–2019)</p>
+      </div>
+      <div class="cv-section">
+        <label>Experience</label>
+        <p>6+ years total: Frontend Developer @ PwC (2023–2025), Software Engineer (Frontend) @ EY (2019–2023)</p>
+      </div>
+      <div class="cv-section" style="grid-column:1/-1">
+        <label>Technical Skills</label>
+        <div class="tag-list">
+          <span class="tag">React.js</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">HTML/CSS</span><span class="tag">Node.js</span><span class="tag">REST APIs</span><span class="tag">Git</span><span class="tag">Agile/Scrum</span><span class="tag">Recharts</span><span class="tag">Ollama/LLM</span><span class="tag">Generative AI</span><span class="tag">n8n (ETL)</span><span class="tag">Cloud</span><span class="tag">IoT</span><span class="tag">NoSQL</span><span class="tag">Dashboard</span><span class="tag">Data Viz</span>
+        </div>
+      </div>
+      <div class="cv-section" style="grid-column:1/-1">
+        <label>Target Roles</label>
+        <div class="tag-list">
+          <span class="tag">Werkstudent</span><span class="tag">Working Student</span><span class="tag">Intern</span><span class="tag">Internship</span><span class="tag">Pflichtpraktikum</span><span class="tag">Praktikant</span><span class="tag">Frontend Developer</span><span class="tag">Software Engineer</span><span class="tag">React Developer</span><span class="tag">Web Developer</span><span class="tag">Full-Stack Developer</span><span class="tag">Software Developer</span>
+        </div>
+      </div>
+      <div class="cv-section">
+        <label>Languages</label>
+        <p>English (Fluent/C1) · German (A2–B1, improving) · Tulu (Native) · Kannada (Native)</p>
+      </div>
+      <div class="cv-section">
+        <label>Relocation</label>
+        <p>Yes — anywhere in Germany. Europe: acceptable. Outside Europe: not preferred.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- §2 Scraping Status -->
+  <section id="status">
+    <h2>§2 — Scraping Status</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Company</th><th>Portal URL</th><th>Status</th><th>Jobs Found</th><th>Notes</th></tr></thead>
+        <tbody>
+        <tr>
+          <td><strong>1&amp;1 Drillisch</strong></td>
+          <td><a href="https://www.1und1.jobs/" target="_blank">https://www.1und1.jobs/</a></td>
+          <td><span class="status-badge status-blocked">🔴 Blocked</span></td>
+          <td>0</td>
+          <td>Could not access portal</td>
+        </tr>
+        <tr>
+          <td><strong>Adtran</strong></td>
+          <td><a href="https://www.adtran.com/careers" target="_blank">https://www.adtran.com/careers</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>7</td>
+          <td>playwright,static</td>
+        </tr>
+        <tr>
+          <td><strong>Aixtron</strong></td>
+          <td><a href="https://www.aixtron.com/en/careers" target="_blank">https://www.aixtron.com/en/careers</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>18</td>
+          <td>playwright,static</td>
+        </tr>
+        <tr>
+          <td><strong>Atoss Software SE</strong></td>
+          <td><a href="https://www.atoss.com/en/company/careers" target="_blank">https://www.atoss.com/en/company/careers</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>6</td>
+          <td>playwright</td>
+        </tr>
+        <tr>
+          <td><strong>Bechtle</strong></td>
+          <td><a href="https://www.bechtle.com/careers" target="_blank">https://www.bechtle.com/careers</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>32</td>
+          <td>playwright,static</td>
+        </tr>
+        <tr>
+          <td><strong>Cancom SE</strong></td>
+          <td><a href="https://www.cancom.com/careers" target="_blank">https://www.cancom.com/careers</a></td>
+          <td><span class="status-badge status-no-listings">⚫ No Listings</span></td>
+          <td>0</td>
+          <td>Page accessible but no job listings extractable (likely JS-rendered)</td>
+        </tr>
+        <tr>
+          <td><strong>Carl Zeiss Meditec</strong></td>
+          <td><a href="https://www.zeiss.com/careers" target="_blank">https://www.zeiss.com/careers</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>18</td>
+          <td>playwright,static</td>
+        </tr>
+        <tr>
+          <td><strong>CompuGroup Medical</strong></td>
+          <td><a href="https://www.cgm.com/careers" target="_blank">https://www.cgm.com/careers</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>2</td>
+          <td>playwright</td>
+        </tr>
+        <tr>
+          <td><strong>Deutsche Telekom</strong></td>
+          <td><a href="https://www.telekom.com/en/careers" target="_blank">https://www.telekom.com/en/careers</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>3</td>
+          <td>static</td>
+        </tr>
+        <tr>
+          <td><strong>Energiekontor</strong></td>
+          <td><a href="https://www.energiekontor.de/karriere" target="_blank">https://www.energiekontor.de/karriere</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>7</td>
+          <td>playwright,static</td>
+        </tr>
+        <tr>
+          <td><strong>Evotec</strong></td>
+          <td><a href="https://www.evotec.com/en/career" target="_blank">https://www.evotec.com/en/career</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>4</td>
+          <td>playwright</td>
+        </tr>
+        <tr>
+          <td><strong>Freenet</strong></td>
+          <td><a href="https://www.freenet-group.de/karriere" target="_blank">https://www.freenet-group.de/karriere</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>2</td>
+          <td>static</td>
+        </tr>
+        <tr>
+          <td><strong>Hensoldt</strong></td>
+          <td><a href="https://www.hensoldt.net/careers" target="_blank">https://www.hensoldt.net/careers</a></td>
+          <td><span class="status-badge status-no-listings">⚫ No Listings</span></td>
+          <td>0</td>
+          <td>Page accessible but no job listings extractable (likely JS-rendered)</td>
+        </tr>
+        <tr>
+          <td><strong>Infineon Technologies</strong></td>
+          <td><a href="https://www.infineon.com/cms/en/careers" target="_blank">https://www.infineon.com/cms/en/careers</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>21</td>
+          <td>playwright,static</td>
+        </tr>
+        <tr>
+          <td><strong>Jenoptik</strong></td>
+          <td><a href="https://www.jenoptik.com/career" target="_blank">https://www.jenoptik.com/career</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>12</td>
+          <td>playwright,static</td>
+        </tr>
+        <tr>
+          <td><strong>Kontron</strong></td>
+          <td><a href="https://www.kontron.com/en/careers" target="_blank">https://www.kontron.com/en/careers</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>3</td>
+          <td>playwright</td>
+        </tr>
+        <tr>
+          <td><strong>MorphoSys</strong></td>
+          <td><a href="https://www.morphosys.com/careers" target="_blank">https://www.morphosys.com/careers</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>14</td>
+          <td>static</td>
+        </tr>
+        <tr>
+          <td><strong>Nagarro SE</strong></td>
+          <td><a href="https://www.nagarro.com/careers" target="_blank">https://www.nagarro.com/careers</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>1</td>
+          <td>Special scraper</td>
+        </tr>
+        <tr>
+          <td><strong>Nemetschek</strong></td>
+          <td><a href="https://www.nemetschek.com/career" target="_blank">https://www.nemetschek.com/career</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>1</td>
+          <td>static</td>
+        </tr>
+        <tr>
+          <td><strong>Nordex</strong></td>
+          <td><a href="https://www.nordex-online.com/en/careers" target="_blank">https://www.nordex-online.com/en/careers</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>4</td>
+          <td>playwright</td>
+        </tr>
+        <tr>
+          <td><strong>PNE AG</strong></td>
+          <td><a href="https://www.pne-ag.com/career" target="_blank">https://www.pne-ag.com/career</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>1</td>
+          <td>playwright</td>
+        </tr>
+        <tr>
+          <td><strong>Qiagen</strong></td>
+          <td><a href="https://www.qiagen.com/careers" target="_blank">https://www.qiagen.com/careers</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>10</td>
+          <td>playwright,static</td>
+        </tr>
+        <tr>
+          <td><strong>SAP</strong></td>
+          <td><a href="https://jobs.sap.com" target="_blank">https://jobs.sap.com</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>28</td>
+          <td>static</td>
+        </tr>
+        <tr>
+          <td><strong>Sartorius</strong></td>
+          <td><a href="https://www.sartorius.com/en/careers" target="_blank">https://www.sartorius.com/en/careers</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>1</td>
+          <td>playwright</td>
+        </tr>
+        <tr>
+          <td><strong>Siemens Healthineers</strong></td>
+          <td><a href="https://www.siemens-healthineers.com/careers" target="_blank">https://www.siemens-healthineers.com/careers</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>2</td>
+          <td>Special scraper</td>
+        </tr>
+        <tr>
+          <td><strong>Siltronic</strong></td>
+          <td><a href="https://www.siltronic.com/en/career" target="_blank">https://www.siltronic.com/en/career</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>18</td>
+          <td>playwright,static</td>
+        </tr>
+        <tr>
+          <td><strong>SMA Solar Technology</strong></td>
+          <td><a href="https://www.sma.de/en/career" target="_blank">https://www.sma.de/en/career</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>33</td>
+          <td>playwright,static</td>
+        </tr>
+        <tr>
+          <td><strong>TeamViewer</strong></td>
+          <td><a href="https://careers.teamviewer.com/" target="_blank">https://careers.teamviewer.com/</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>20</td>
+          <td>Special scraper</td>
+        </tr>
+        <tr>
+          <td><strong>United Internet</strong></td>
+          <td><a href="https://www.united-internet.de/karriere" target="_blank">https://www.united-internet.de/karriere</a></td>
+          <td><span class="status-badge status-success">🟢 Success</span></td>
+          <td>2</td>
+          <td>playwright</td>
+        </tr>
+        <tr>
+          <td><strong>Verbio</strong></td>
+          <td><a href="https://www.verbio.de/karriere" target="_blank">https://www.verbio.de/karriere</a></td>
+          <td><span class="status-badge status-no-listings">⚫ No Listings</span></td>
+          <td>0</td>
+          <td>Page accessible but no job listings extractable (likely JS-rendered)</td>
+        </tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- §3 Priority Shortlist -->
+  <section id="shortlist">
+    <h2>§3 — Priority Shortlist</h2>
+    
+        <div class="tier-block">
+          <div class="tier-header" style="border-left:4px solid #22c55e">
+            <h3 style="color:#22c55e">Tier 1 — Germany · Internship / Werkstudent / Thesis (Software)</h3>
+            <span class="tier-count">2 roles</span>
+          </div>
+          <div class="cards-grid">
+        <div class="job-card" style="border: 2px solid #7c3aed;">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">TeamViewer</div>
+              <div class="job-title">Intern/Work Student, Software Engineering (all genders)</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge badge-werkstudent">💼 Werkstudent</span> <span style="background:#dcfce7;color:#166534;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">High</span></div>
+            </div>
+            <div class="score-badge" style="background:#7c3aed">138</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Research &amp; Development</span>
+            <span>🌍 Germany</span>
+            <span>🗣️ German Mentioned</span>
+            
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:72%;background:#7c3aed"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">typescript</span> <span class="skill-tag">javascript</span> <span class="skill-tag">git</span> <span class="skill-tag">software engineer</span></div>
+          <p class="why-match">✅ Matched: typescript, javascript, git, software engineer</p>
+          
+          <div class="breakdown"><span>Skills: 20/35</span><span>Job type: 20/20</span><span>Function: 15/15</span><span>Location: 13/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×1.4 type · ×1.25 loc</span></div>
+          <p class="snippet">Research &amp; Development · Göppingen Intern/Work Student, Software Engineering (all genders) Work Student in Software Engineering at TeamViewer: develop and optimize C++ software, collaborate with expert engineers, and gai…</p>
+          <a class="apply-btn" href="https://careers.teamviewer.com/jobs/7589953-intern-work-student-software-engineering-all-genders" target="_blank">Apply Now →</a>
+        </div>
+        <div class="job-card" style="border: 2px solid #7c3aed;">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">TeamViewer</div>
+              <div class="job-title">Intern, Software Engineering (all genders)</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"> <span style="background:#dcfce7;color:#166534;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">High</span></div>
+            </div>
+            <div class="score-badge" style="background:#7c3aed">112</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Research &amp; Development</span>
+            <span>🌍 Germany</span>
+            <span>🗣️ German Mentioned</span>
+            
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:58%;background:#7c3aed"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">typescript</span> <span class="skill-tag">javascript</span> <span class="skill-tag">git</span> <span class="skill-tag">software engineer</span></div>
+          <p class="why-match">✅ Matched: typescript, javascript, git, software engineer</p>
+          
+          <div class="breakdown"><span>Skills: 20/35</span><span>Job type: 11/20</span><span>Function: 15/15</span><span>Location: 13/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×1.27 type · ×1.25 loc</span></div>
+          <p class="snippet">Research &amp; Development · Göppingen Intern, Software Engineering (all genders) Mandatory Software Development Internship at TeamViewer: build production-ready code, work with C++ and modern tech, and complete your require…</p>
+          <a class="apply-btn" href="https://careers.teamviewer.com/jobs/7656717-intern-software-engineering-all-genders" target="_blank">Apply Now →</a>
+        </div></div>
+        </div>
+    
+        <div class="tier-block">
+          <div class="tier-header" style="border-left:4px solid #f59e0b">
+            <h3 style="color:#f59e0b">Tier 2 — Germany · Junior / Other Software</h3>
+            <span class="tier-count">6 roles</span>
+          </div>
+          <div class="cards-grid">
+        <div class="job-card" style="border: 2px solid #22c55e;">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">TeamViewer</div>
+              <div class="job-title">Work Student, Release Management (all genders)</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge badge-werkstudent">💼 Werkstudent</span> <span style="background:#dcfce7;color:#166534;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">High</span></div>
+            </div>
+            <div class="score-badge" style="background:#22c55e">109</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Research &amp; Development</span>
+            <span>🌍 Germany</span>
+            <span>🗣️ Not specified</span>
+            
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:57%;background:#22c55e"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">dashboard</span> <span class="skill-tag">automation</span> <span class="skill-tag">agile</span> <span class="skill-tag">git</span> <span class="skill-tag">software engineer</span></div>
+          <p class="why-match">✅ Matched: dashboard, automation, agile, git, software engineer</p>
+          
+          <div class="breakdown"><span>Skills: 14/35</span><span>Job type: 20/20</span><span>Function: 8/15</span><span>Location: 12/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×1.4 type · ×1.2 loc</span></div>
+          <p class="snippet">Research &amp; Development · Göppingen Work Student, Release Management (all genders) Support planning and coordination of software releases, work with agile teams, and gain hands-on experience in global software delivery. A…</p>
+          <a class="apply-btn" href="https://careers.teamviewer.com/jobs/7593497-work-student-release-management-all-genders" target="_blank">Apply Now →</a>
+        </div>
+        <div class="job-card" style="border: 2px solid #f59e0b;">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">Siltronic</div>
+              <div class="job-title">Students and Graduates</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge badge-junior">🟢 Junior / Entry</span> <span style="background:#dcfce7;color:#166534;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">High</span></div>
+            </div>
+            <div class="score-badge" style="background:#f59e0b">54</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Open positions in Germany</span>
+            <span>🌍 Germany</span>
+            <span>🗣️ German Mentioned</span>
+            <span>📅 2026-03-31</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:28%;background:#f59e0b"></div>
+          </div>
+          <div class="skills-wrap"><em>—</em></div>
+          
+          
+          <div class="breakdown"><span>Skills: 0/35</span><span>Job type: 10/20</span><span>Function: 5/15</span><span>Location: 15/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×1.0 type · ×1.25 loc</span></div>
+          <p class="snippet">Languages Deutsch English Siltronic AG Career Students and Graduates Don&#x27;t start your career somewhere, start at Siltronic! Practical experience is the foundation of a successful professional future. Whether it&#x27;s an inte…</p>
+          <a class="apply-btn" href="https://www.siltronic.com/en/career/students-and-graduates.html" target="_blank">Apply Now →</a>
+        </div>
+        <div class="job-card" style="border: 2px solid #f59e0b;">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">Carl Zeiss Meditec</div>
+              <div class="job-title">Digital Innovations Developing digital solutions today that will move the world tomorrow.</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"> <span style="background:#fef9c3;color:#713f12;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">Medium</span></div>
+            </div>
+            <div class="score-badge" style="background:#f59e0b">54</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Location not specified</span>
+            <span>🌍 Germany</span>
+            <span>🗣️ Not specified</span>
+            
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:28%;background:#f59e0b"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">ui/ux</span> <span class="skill-tag">front-end</span> <span class="skill-tag">api</span> <span class="skill-tag">agile</span> <span class="skill-tag">git</span></div>
+          <p class="why-match">✅ Matched: ui/ux, front-end, api, agile, git</p>
+          
+          <div class="breakdown"><span>Skills: 21/35</span><span>Job type: 0/20</span><span>Function: 12/15</span><span>Location: 12/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×0.8 type · ×1.2 loc</span></div>
+          <p class="snippet">Digital Innovations Developing digital solutions today that will move the world tomorrow. Bits and bytes have revolutionized our time in a non-combative way: Industry4.0, for example, or virtual worlds and semiconductor …</p>
+          <a class="apply-btn" href="https://www.zeiss.com/career/en/areas-of-expertise/digital-innovations.html" target="_blank">Apply Now →</a>
+        </div>
+        <div class="job-card" style="border: 2px solid #f59e0b;">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">Infineon Technologies</div>
+              <div class="job-title">Students &amp; Graduates</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge badge-junior">🟢 Junior / Entry</span> <span style="background:#fef9c3;color:#713f12;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">Medium</span></div>
+            </div>
+            <div class="score-badge" style="background:#f59e0b">48</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Location not specified</span>
+            <span>🌍 Germany</span>
+            <span>🗣️ Not specified</span>
+            <span>📅 Apr 22, 2026</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:25%;background:#f59e0b"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">dashboard</span></div>
+          <p class="why-match">✅ Matched: dashboard</p>
+          
+          <div class="breakdown"><span>Skills: 7/35</span><span>Job type: 10/20</span><span>Function: 0/15</span><span>Location: 12/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×1.0 type · ×1.2 loc</span></div>
+          <p class="snippet">Login Register Close {
+			&quot;default&quot; : {	
+				&quot;title&quot; : &quot;Login or register&quot;,
+				&quot;description&quot; : &quot;Please log in with an existing account or create a new one.&quot; 
+			},
+		
+			&quot;bookmark&quot; : {	
+				&quot;title&quot; : &quot;Save your favorite…</p>
+          <a class="apply-btn" href="https://www.infineon.com/careers/students-graduates" target="_blank">Apply Now →</a>
+        </div>
+        <div class="job-card" style="border: 2px solid #f59e0b;">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">Adtran</div>
+              <div class="job-title">Network management and automation</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"> <span style="background:#fef9c3;color:#713f12;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">Medium</span></div>
+            </div>
+            <div class="score-badge" style="background:#f59e0b">47</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Location not specified</span>
+            <span>🌍 Germany</span>
+            <span>🗣️ Not specified</span>
+            
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:24%;background:#f59e0b"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">user interface</span> <span class="skill-tag">api</span> <span class="skill-tag">automation</span> <span class="skill-tag">reporting</span> <span class="skill-tag">cloud</span></div>
+          <p class="why-match">✅ Matched: user interface, api, automation, reporting, cloud</p>
+          
+          <div class="breakdown"><span>Skills: 14/35</span><span>Job type: 0/20</span><span>Function: 12/15</span><span>Location: 12/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×0.8 type · ×1.2 loc</span></div>
+          <p class="snippet">Products and services Network management and automation Products and services Network management and automation Mosaic Cloud Platform Mosaic Network Controller Mosaic One Powering the next phase of network evolution Netw…</p>
+          <a class="apply-btn" href="https://www.adtran.com/en/products-and-services/network-management-and-automation" target="_blank">Apply Now →</a>
+        </div>
+        <div class="job-card" style="border: 2px solid #f59e0b;">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">Atoss Software SE</div>
+              <div class="job-title">Digital Workforce Management</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"> <span style="background:#fef9c3;color:#713f12;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">Medium</span></div>
+            </div>
+            <div class="score-badge" style="background:#f59e0b">47</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Location not specified</span>
+            <span>🌍 Germany</span>
+            <span>🗣️ Not specified</span>
+            
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:24%;background:#f59e0b"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">react</span> <span class="skill-tag">git</span> <span class="skill-tag">api</span> <span class="skill-tag">agile</span></div>
+          <p class="why-match">✅ Matched: react, git, api, agile</p>
+          
+          <div class="breakdown"><span>Skills: 14/35</span><span>Job type: 0/20</span><span>Function: 12/15</span><span>Location: 12/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×0.8 type · ×1.2 loc</span></div>
+          <p class="snippet">Increased employee satisfaction Consideration of all compliance requirements Optimized costs Right employees in the right place at the right time Transparency about employee qualifications Long-term optimization of the w…</p>
+          <a class="apply-btn" href="https://www.atoss.com/en/solutions/digital-workforce-management" target="_blank">Apply Now →</a>
+        </div></div>
+        </div>
+    
+        <div class="tier-block">
+          <div class="tier-header" style="border-left:4px solid #3b82f6">
+            <h3 style="color:#3b82f6">Tier 3 — Europe (non-Germany) · Internship / Junior Software</h3>
+            <span class="tier-count">2 roles</span>
+          </div>
+          <div class="cards-grid">
+        <div class="job-card" style="border: 2px solid #22c55e;">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">TeamViewer</div>
+              <div class="job-title">Work Student, Platform Operations (all genders)</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge badge-werkstudent">💼 Werkstudent</span> <span style="background:#dcfce7;color:#166534;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">High</span></div>
+            </div>
+            <div class="score-badge" style="background:#22c55e">82</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Research &amp; Development</span>
+            <span>🌍 Europe (non-DE)</span>
+            <span>🗣️ English Mentioned</span>
+            
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:43%;background:#22c55e"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">dashboard</span> <span class="skill-tag">git</span></div>
+          <p class="why-match">✅ Matched: dashboard, git</p>
+          
+          <div class="breakdown"><span>Skills: 10/35</span><span>Job type: 20/20</span><span>Function: 12/15</span><span>Location: 10/15</span><span>Language: 10/10</span><span>Fresh: 3/5</span><span class="mult">×1.4 type · ×0.9 loc</span></div>
+          <p class="snippet">Research &amp; Development · Göppingen Work Student, Platform Operations (all genders) Support monitoring and observability, work with Kubernetes-based platforms, and gain hands-on IT operations experience in a global tech e…</p>
+          <a class="apply-btn" href="https://careers.teamviewer.com/jobs/7616017-work-student-platform-operations-all-genders" target="_blank">Apply Now →</a>
+        </div>
+        <div class="job-card" style="border: 2px solid #f59e0b;">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">TeamViewer</div>
+              <div class="job-title">Frontend Web Developer (all genders)</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"> <span style="background:#dcfce7;color:#166534;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">High</span></div>
+            </div>
+            <div class="score-badge" style="background:#f59e0b">50</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Research &amp; Development</span>
+            <span>🌍 Europe (non-DE)</span>
+            <span>🗣️ Not specified</span>
+            
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:26%;background:#f59e0b"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">web developer</span> <span class="skill-tag">frontend</span> <span class="skill-tag">react</span> <span class="skill-tag">react.js</span> <span class="skill-tag">git</span> <span class="skill-tag">software engineer</span></div>
+          <p class="why-match">✅ Matched: web developer, frontend, react, react.js, git</p>
+          
+          <div class="breakdown"><span>Skills: 34/35</span><span>Job type: 0/20</span><span>Function: 15/15</span><span>Location: 10/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×0.8 type · ×0.9 loc</span></div>
+          <p class="snippet">Research &amp; Development · Porto · Hybrid Frontend Web Developer (all genders) We are looking for an experienced and committed Frontend Web Developer (all genders) who is passionate about establishing cutting edge and valu…</p>
+          <a class="apply-btn" href="https://careers.teamviewer.com/jobs/7667165-frontend-web-developer-all-genders" target="_blank">Apply Now →</a>
+        </div></div>
+        </div>
+  </section>
+
+  <!-- §4 All Matched Jobs -->
+  <section id="matched">
+    <h2>§4 — All Matched Jobs (score ≥ 45)</h2>
+    <div class="cards-grid">
+        <div class="job-card" style="">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">TeamViewer</div>
+              <div class="job-title">Intern/Work Student, Software Engineering (all genders)</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge badge-werkstudent">💼 Werkstudent</span> <span style="background:#dcfce7;color:#166534;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">High</span></div>
+            </div>
+            <div class="score-badge" style="background:#7c3aed">138</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Research &amp; Development</span>
+            <span>🌍 Germany</span>
+            <span>🗣️ German Mentioned</span>
+            
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:72%;background:#7c3aed"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">typescript</span> <span class="skill-tag">javascript</span> <span class="skill-tag">git</span> <span class="skill-tag">software engineer</span></div>
+          <p class="why-match">✅ Matched: typescript, javascript, git, software engineer</p>
+          
+          <div class="breakdown"><span>Skills: 20/35</span><span>Job type: 20/20</span><span>Function: 15/15</span><span>Location: 13/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×1.4 type · ×1.25 loc</span></div>
+          <p class="snippet">Research &amp; Development · Göppingen Intern/Work Student, Software Engineering (all genders) Work Student in Software Engineering at TeamViewer: develop and optimize C++ software, collaborate with expert engineers, and gai…</p>
+          <a class="apply-btn" href="https://careers.teamviewer.com/jobs/7589953-intern-work-student-software-engineering-all-genders" target="_blank">Apply Now →</a>
+        </div>
+        <div class="job-card" style="">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">TeamViewer</div>
+              <div class="job-title">Intern, Software Engineering (all genders)</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"> <span style="background:#dcfce7;color:#166534;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">High</span></div>
+            </div>
+            <div class="score-badge" style="background:#7c3aed">112</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Research &amp; Development</span>
+            <span>🌍 Germany</span>
+            <span>🗣️ German Mentioned</span>
+            
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:58%;background:#7c3aed"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">typescript</span> <span class="skill-tag">javascript</span> <span class="skill-tag">git</span> <span class="skill-tag">software engineer</span></div>
+          <p class="why-match">✅ Matched: typescript, javascript, git, software engineer</p>
+          
+          <div class="breakdown"><span>Skills: 20/35</span><span>Job type: 11/20</span><span>Function: 15/15</span><span>Location: 13/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×1.27 type · ×1.25 loc</span></div>
+          <p class="snippet">Research &amp; Development · Göppingen Intern, Software Engineering (all genders) Mandatory Software Development Internship at TeamViewer: build production-ready code, work with C++ and modern tech, and complete your require…</p>
+          <a class="apply-btn" href="https://careers.teamviewer.com/jobs/7656717-intern-software-engineering-all-genders" target="_blank">Apply Now →</a>
+        </div>
+        <div class="job-card" style="">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">TeamViewer</div>
+              <div class="job-title">Work Student, Release Management (all genders)</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge badge-werkstudent">💼 Werkstudent</span> <span style="background:#dcfce7;color:#166534;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">High</span></div>
+            </div>
+            <div class="score-badge" style="background:#22c55e">109</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Research &amp; Development</span>
+            <span>🌍 Germany</span>
+            <span>🗣️ Not specified</span>
+            
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:57%;background:#22c55e"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">dashboard</span> <span class="skill-tag">automation</span> <span class="skill-tag">agile</span> <span class="skill-tag">git</span> <span class="skill-tag">software engineer</span></div>
+          <p class="why-match">✅ Matched: dashboard, automation, agile, git, software engineer</p>
+          
+          <div class="breakdown"><span>Skills: 14/35</span><span>Job type: 20/20</span><span>Function: 8/15</span><span>Location: 12/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×1.4 type · ×1.2 loc</span></div>
+          <p class="snippet">Research &amp; Development · Göppingen Work Student, Release Management (all genders) Support planning and coordination of software releases, work with agile teams, and gain hands-on experience in global software delivery. A…</p>
+          <a class="apply-btn" href="https://careers.teamviewer.com/jobs/7593497-work-student-release-management-all-genders" target="_blank">Apply Now →</a>
+        </div>
+        <div class="job-card" style="">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">TeamViewer</div>
+              <div class="job-title">Work Student, Platform Operations (all genders)</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge badge-werkstudent">💼 Werkstudent</span> <span style="background:#dcfce7;color:#166534;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">High</span></div>
+            </div>
+            <div class="score-badge" style="background:#22c55e">82</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Research &amp; Development</span>
+            <span>🌍 Europe (non-DE)</span>
+            <span>🗣️ English Mentioned</span>
+            
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:43%;background:#22c55e"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">dashboard</span> <span class="skill-tag">git</span></div>
+          <p class="why-match">✅ Matched: dashboard, git</p>
+          
+          <div class="breakdown"><span>Skills: 10/35</span><span>Job type: 20/20</span><span>Function: 12/15</span><span>Location: 10/15</span><span>Language: 10/10</span><span>Fresh: 3/5</span><span class="mult">×1.4 type · ×0.9 loc</span></div>
+          <p class="snippet">Research &amp; Development · Göppingen Work Student, Platform Operations (all genders) Support monitoring and observability, work with Kubernetes-based platforms, and gain hands-on IT operations experience in a global tech e…</p>
+          <a class="apply-btn" href="https://careers.teamviewer.com/jobs/7616017-work-student-platform-operations-all-genders" target="_blank">Apply Now →</a>
+        </div>
+        <div class="job-card" style="">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">Siltronic</div>
+              <div class="job-title">Students and Graduates</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge badge-junior">🟢 Junior / Entry</span> <span style="background:#dcfce7;color:#166534;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">High</span></div>
+            </div>
+            <div class="score-badge" style="background:#f59e0b">54</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Open positions in Germany</span>
+            <span>🌍 Germany</span>
+            <span>🗣️ German Mentioned</span>
+            <span>📅 2026-03-31</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:28%;background:#f59e0b"></div>
+          </div>
+          <div class="skills-wrap"><em>—</em></div>
+          
+          
+          <div class="breakdown"><span>Skills: 0/35</span><span>Job type: 10/20</span><span>Function: 5/15</span><span>Location: 15/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×1.0 type · ×1.25 loc</span></div>
+          <p class="snippet">Languages Deutsch English Siltronic AG Career Students and Graduates Don&#x27;t start your career somewhere, start at Siltronic! Practical experience is the foundation of a successful professional future. Whether it&#x27;s an inte…</p>
+          <a class="apply-btn" href="https://www.siltronic.com/en/career/students-and-graduates.html" target="_blank">Apply Now →</a>
+        </div>
+        <div class="job-card" style="">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">Carl Zeiss Meditec</div>
+              <div class="job-title">Digital Innovations Developing digital solutions today that will move the world tomorrow.</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"> <span style="background:#fef9c3;color:#713f12;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">Medium</span></div>
+            </div>
+            <div class="score-badge" style="background:#f59e0b">54</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Location not specified</span>
+            <span>🌍 Germany</span>
+            <span>🗣️ Not specified</span>
+            
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:28%;background:#f59e0b"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">ui/ux</span> <span class="skill-tag">front-end</span> <span class="skill-tag">api</span> <span class="skill-tag">agile</span> <span class="skill-tag">git</span></div>
+          <p class="why-match">✅ Matched: ui/ux, front-end, api, agile, git</p>
+          
+          <div class="breakdown"><span>Skills: 21/35</span><span>Job type: 0/20</span><span>Function: 12/15</span><span>Location: 12/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×0.8 type · ×1.2 loc</span></div>
+          <p class="snippet">Digital Innovations Developing digital solutions today that will move the world tomorrow. Bits and bytes have revolutionized our time in a non-combative way: Industry4.0, for example, or virtual worlds and semiconductor …</p>
+          <a class="apply-btn" href="https://www.zeiss.com/career/en/areas-of-expertise/digital-innovations.html" target="_blank">Apply Now →</a>
+        </div>
+        <div class="job-card" style="">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">TeamViewer</div>
+              <div class="job-title">Frontend Web Developer (all genders)</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"> <span style="background:#dcfce7;color:#166534;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">High</span></div>
+            </div>
+            <div class="score-badge" style="background:#f59e0b">50</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Research &amp; Development</span>
+            <span>🌍 Europe (non-DE)</span>
+            <span>🗣️ Not specified</span>
+            
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:26%;background:#f59e0b"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">web developer</span> <span class="skill-tag">frontend</span> <span class="skill-tag">react</span> <span class="skill-tag">react.js</span> <span class="skill-tag">git</span> <span class="skill-tag">software engineer</span></div>
+          <p class="why-match">✅ Matched: web developer, frontend, react, react.js, git</p>
+          
+          <div class="breakdown"><span>Skills: 34/35</span><span>Job type: 0/20</span><span>Function: 15/15</span><span>Location: 10/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×0.8 type · ×0.9 loc</span></div>
+          <p class="snippet">Research &amp; Development · Porto · Hybrid Frontend Web Developer (all genders) We are looking for an experienced and committed Frontend Web Developer (all genders) who is passionate about establishing cutting edge and valu…</p>
+          <a class="apply-btn" href="https://careers.teamviewer.com/jobs/7667165-frontend-web-developer-all-genders" target="_blank">Apply Now →</a>
+        </div>
+        <div class="job-card" style="">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">Infineon Technologies</div>
+              <div class="job-title">Students &amp; Graduates</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge badge-junior">🟢 Junior / Entry</span> <span style="background:#fef9c3;color:#713f12;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">Medium</span></div>
+            </div>
+            <div class="score-badge" style="background:#f59e0b">48</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Location not specified</span>
+            <span>🌍 Germany</span>
+            <span>🗣️ Not specified</span>
+            <span>📅 Apr 22, 2026</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:25%;background:#f59e0b"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">dashboard</span></div>
+          <p class="why-match">✅ Matched: dashboard</p>
+          
+          <div class="breakdown"><span>Skills: 7/35</span><span>Job type: 10/20</span><span>Function: 0/15</span><span>Location: 12/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×1.0 type · ×1.2 loc</span></div>
+          <p class="snippet">Login Register Close {
+			&quot;default&quot; : {	
+				&quot;title&quot; : &quot;Login or register&quot;,
+				&quot;description&quot; : &quot;Please log in with an existing account or create a new one.&quot; 
+			},
+		
+			&quot;bookmark&quot; : {	
+				&quot;title&quot; : &quot;Save your favorite…</p>
+          <a class="apply-btn" href="https://www.infineon.com/careers/students-graduates" target="_blank">Apply Now →</a>
+        </div>
+        <div class="job-card" style="">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">Adtran</div>
+              <div class="job-title">Network management and automation</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"> <span style="background:#fef9c3;color:#713f12;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">Medium</span></div>
+            </div>
+            <div class="score-badge" style="background:#f59e0b">47</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Location not specified</span>
+            <span>🌍 Germany</span>
+            <span>🗣️ Not specified</span>
+            
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:24%;background:#f59e0b"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">user interface</span> <span class="skill-tag">api</span> <span class="skill-tag">automation</span> <span class="skill-tag">reporting</span> <span class="skill-tag">cloud</span></div>
+          <p class="why-match">✅ Matched: user interface, api, automation, reporting, cloud</p>
+          
+          <div class="breakdown"><span>Skills: 14/35</span><span>Job type: 0/20</span><span>Function: 12/15</span><span>Location: 12/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×0.8 type · ×1.2 loc</span></div>
+          <p class="snippet">Products and services Network management and automation Products and services Network management and automation Mosaic Cloud Platform Mosaic Network Controller Mosaic One Powering the next phase of network evolution Netw…</p>
+          <a class="apply-btn" href="https://www.adtran.com/en/products-and-services/network-management-and-automation" target="_blank">Apply Now →</a>
+        </div>
+        <div class="job-card" style="">
+          <div class="job-card-header">
+            <div>
+              <div class="company-name">Atoss Software SE</div>
+              <div class="job-title">Digital Workforce Management</div>
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"> <span style="background:#fef9c3;color:#713f12;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700">Medium</span></div>
+            </div>
+            <div class="score-badge" style="background:#f59e0b">47</div>
+          </div>
+          <div class="job-meta">
+            <span>📍 Location not specified</span>
+            <span>🌍 Germany</span>
+            <span>🗣️ Not specified</span>
+            
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:24%;background:#f59e0b"></div>
+          </div>
+          <div class="skills-wrap"><span class="skill-tag">react</span> <span class="skill-tag">git</span> <span class="skill-tag">api</span> <span class="skill-tag">agile</span></div>
+          <p class="why-match">✅ Matched: react, git, api, agile</p>
+          
+          <div class="breakdown"><span>Skills: 14/35</span><span>Job type: 0/20</span><span>Function: 12/15</span><span>Location: 12/15</span><span>Language: 8/10</span><span>Fresh: 3/5</span><span class="mult">×0.8 type · ×1.2 loc</span></div>
+          <p class="snippet">Increased employee satisfaction Consideration of all compliance requirements Optimized costs Right employees in the right place at the right time Transparency about employee qualifications Long-term optimization of the w…</p>
+          <a class="apply-btn" href="https://www.atoss.com/en/solutions/digital-workforce-management" target="_blank">Apply Now →</a>
+        </div></div>
+  </section>
+
+  <!-- §5 Rejected Summary -->
+  <section id="rejected">
+    <h2>§5 — Rejected / Penalised Summary</h2>
+    <div class="rej-section">
+      <h4>🔴 Seniority (12 rejected)</h4>
+      <table style='width:100%;border-collapse:collapse;font-size:13px'><thead><tr><th>Company</th><th>Title</th><th>Location</th></tr></thead><tbody><tr><td>Aixtron</td><td>Culture and cooperation</td><td></td></tr><tr><td>Nemetschek</td><td>Vectorworks</td><td></td></tr><tr><td>SMA Solar Technology</td><td>Industry Lead PV</td><td>Kassel Hybrid, DE</td></tr><tr><td>SMA Solar Technology</td><td>Senior Battery System Design Engineer</td><td></td></tr><tr><td>SMA Solar Technology</td><td>Senior Project Manager</td><td>Kassel Hybrid, DE</td></tr><tr><td>TeamViewer</td><td>(Senior) Android Software Engineer (all genders)</td><td>Research &amp; Development</td></tr><tr><td>TeamViewer</td><td>Global Head of Customer Support (all genders)</td><td>Customer Support</td></tr><tr><td>TeamViewer</td><td>Global Head of Customer Support (Remote, USA - East/Central Time Zone)</td><td>Customer Support</td></tr><tr><td>TeamViewer</td><td>Team Lead - Software Development (DEX)</td><td>Research &amp; Development</td></tr><tr><td>TeamViewer</td><td>Senior Test Automation Engineer</td><td>Research &amp; Development</td></tr><tr><td>TeamViewer</td><td>Senior Software Engineer (DEX)</td><td>Research &amp; Development</td></tr><tr><td>TeamViewer</td><td>Software Architect (DEX)</td><td>Noida</td></tr></tbody></table>
+    </div>
+    <div class="rej-section">
+      <h4>🔴 Non-Software / Business Function (9 rejected)</h4>
+      <table style='width:100%;border-collapse:collapse;font-size:13px'><thead><tr><th>Company</th><th>Title</th><th>Location</th></tr></thead><tbody><tr><td>Aixtron</td><td>Benefits and training</td><td></td></tr><tr><td>Aixtron</td><td>Global Purchasing &amp; Supply Chain Management</td><td></td></tr><tr><td>Bechtle</td><td>Schnittstellen &amp; Controller</td><td></td></tr><tr><td>Carl Zeiss Meditec</td><td>Sales Crafting tailored solutions through attentive listening and understanding.</td><td></td></tr><tr><td>Energiekontor</td><td>Unsere HR-Benefits zusammengefasst</td><td></td></tr><tr><td>SMA Solar Technology</td><td>Key Account Manager Large Projects</td><td></td></tr><tr><td>TeamViewer</td><td>Work Student, Compensation &amp; Benefits (all genders)</td><td>Human Resources</td></tr><tr><td>TeamViewer</td><td>Intern/Work Student, Product Marketing (all genders)</td><td>Marketing</td></tr><tr><td>TeamViewer</td><td>Work Student, Training &amp; Development (all genders)</td><td>Human Resources</td></tr></tbody></table>
+    </div>
+    <div class="rej-section">
+      <h4>🔴 Geography — Outside Europe (10 rejected)</h4>
+      <table style='width:100%;border-collapse:collapse;font-size:13px'><thead><tr><th>Company</th><th>Title</th><th>Location</th></tr></thead><tbody><tr><td>Adtran</td><td>Find a career with us</td><td></td></tr><tr><td>Bechtle</td><td>English (United States)</td><td></td></tr><tr><td>Siltronic</td><td>Working in USA</td><td></td></tr><tr><td>Siltronic</td><td>Working in Singapore</td><td></td></tr><tr><td>SMA Solar Technology</td><td>English (United States)</td><td></td></tr><tr><td>SMA Solar Technology</td><td>Full Stack Software Developer</td><td></td></tr><tr><td>SMA Solar Technology</td><td>SQL Server Database Administrator &amp; Development Engineer</td><td></td></tr><tr><td>SMA Solar Technology</td><td>Grid Modelling Engineer</td><td></td></tr><tr><td>TeamViewer</td><td>Enterprise Solution Engineer</td><td>Singapore</td></tr><tr><td>TeamViewer</td><td>Software Engineer C# (DEX)</td><td>Noida</td></tr></tbody></table>
+    </div>
+    <div class="rej-section">
+      <h4>🔴 Language Mismatch — Strong German Required (0 rejected)</h4>
+      <p style='color:#64748b'>None.</p>
+    </div>
+    <div class="rej-section">
+      <h4>⚫ Weak Relevance / Noise / Duplicate (177 rejected)</h4>
+      <table style='width:100%;border-collapse:collapse;font-size:13px'><thead><tr><th>Company</th><th>Title</th><th>Location</th></tr></thead><tbody><tr><td>Adtran</td><td>Open optical networking</td><td></td></tr><tr><td>Adtran</td><td>Network and subscriber insights</td><td></td></tr><tr><td>Adtran</td><td>Network infrastructure assurance</td><td></td></tr><tr><td>Adtran</td><td>Quantum-safe networking</td><td></td></tr><tr><td>Adtran</td><td>Optical networking</td><td></td></tr><tr><td>Aixtron</td><td>Careers at AIXTRON</td><td></td></tr><tr><td>Aixtron</td><td>Overview</td><td></td></tr><tr><td>Aixtron</td><td>Production &amp; Operations</td><td></td></tr><tr><td>Aixtron</td><td>Research &amp; Development</td><td></td></tr><tr><td>Aixtron</td><td>Information Technology</td><td></td></tr><tr><td>Aixtron</td><td>Customer Service</td><td></td></tr><tr><td>Aixtron</td><td>Corporate Functions</td><td></td></tr><tr><td>Aixtron</td><td>Apprenticeship &amp; dual study programmes</td><td></td></tr><tr><td>Aixtron</td><td>Application Process &amp; Tips</td><td></td></tr><tr><td>Aixtron</td><td>Jobs in this area</td><td></td></tr><tr><td>Aixtron</td><td>Jobs in this area</td><td></td></tr><tr><td>Aixtron</td><td>Jobs in this area</td><td></td></tr><tr><td>Atoss Software SE</td><td>Workforce Scheduling</td><td></td></tr><tr><td>Atoss Software SE</td><td>Strategic Workforce Planning</td><td></td></tr><tr><td>Atoss Software SE</td><td>Workforce Management for SAP</td><td></td></tr><tr><td>Atoss Software SE</td><td>Workforce Intelligence</td><td></td></tr><tr><td>Atoss Software SE</td><td>Overview</td><td></td></tr><tr><td>Bechtle</td><td>Workstations</td><td></td></tr><tr><td>Bechtle</td><td>Arbeitsplatz &amp; Ergonomie</td><td></td></tr><tr><td>Bechtle</td><td>Network Security</td><td></td></tr><tr><td>Bechtle</td><td>Projektmanagement &amp; Zusammenarbeit</td><td></td></tr><tr><td>Bechtle</td><td>Modern Workplace - Übersicht</td><td></td></tr><tr><td>Bechtle</td><td>KI am modernen Arbeitsplatz.</td><td></td></tr><tr><td>Bechtle</td><td>Moderne Meetingräume</td><td></td></tr><tr><td>Bechtle</td><td>Kommunikation &amp; Kollaboration</td><td></td></tr></tbody></table>
+    </div>
+  </section>
+
+  <!-- §6 All Scraped Jobs -->
+  <section id="all">
+    <h2>§6 — All Scored Jobs (25)</h2>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search company, title, location …" oninput="filterTable()">
+      <select id="countryFilter" onchange="filterTable()"><option value="">All countries</option></select>
+      <select id="languageFilter" onchange="filterTable()"><option value="">All language requirements</option></select>
+    </div>
+    <div class="table-wrap">
+      <table id="allJobsTable">
+        <thead><tr><th>Company</th><th>Title</th><th>Location</th><th>Country</th><th>Language</th><th>Classification</th><th>Score</th><th>Confidence</th><th>Link</th></tr></thead>
+        <tbody id="allJobsTbody">
+        <tr data-search="teamviewer intern/work student, software engineering (all genders) research &amp; development germany german mentioned" data-country="Germany" data-language="German Mentioned">
+          <td>TeamViewer</td>
+          <td><a href="https://careers.teamviewer.com/jobs/7589953-intern-work-student-software-engineering-all-genders" target="_blank">Intern/Work Student, Software Engineering (all genders)</a></td>
+          <td>Research &amp; Development</td>
+          <td>Germany</td>
+          <td>German Mentioned</td>
+          <td><span class="clf-badge clf-strong-fit">Strong Fit</span></td>
+          <td><span style="color:#7c3aed;font-weight:700">138</span></td>
+          <td>High</td>
+          <td><a href="https://careers.teamviewer.com/jobs/7589953-intern-work-student-software-engineering-all-genders" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="teamviewer intern, software engineering (all genders) research &amp; development germany german mentioned" data-country="Germany" data-language="German Mentioned">
+          <td>TeamViewer</td>
+          <td><a href="https://careers.teamviewer.com/jobs/7656717-intern-software-engineering-all-genders" target="_blank">Intern, Software Engineering (all genders)</a></td>
+          <td>Research &amp; Development</td>
+          <td>Germany</td>
+          <td>German Mentioned</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#7c3aed;font-weight:700">112</span></td>
+          <td>High</td>
+          <td><a href="https://careers.teamviewer.com/jobs/7656717-intern-software-engineering-all-genders" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="teamviewer work student, release management (all genders) research &amp; development germany not specified" data-country="Germany" data-language="Not specified">
+          <td>TeamViewer</td>
+          <td><a href="https://careers.teamviewer.com/jobs/7593497-work-student-release-management-all-genders" target="_blank">Work Student, Release Management (all genders)</a></td>
+          <td>Research &amp; Development</td>
+          <td>Germany</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#22c55e;font-weight:700">109</span></td>
+          <td>High</td>
+          <td><a href="https://careers.teamviewer.com/jobs/7593497-work-student-release-management-all-genders" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="teamviewer work student, platform operations (all genders) research &amp; development europe (non-de) english mentioned" data-country="Europe (non-DE)" data-language="English Mentioned">
+          <td>TeamViewer</td>
+          <td><a href="https://careers.teamviewer.com/jobs/7616017-work-student-platform-operations-all-genders" target="_blank">Work Student, Platform Operations (all genders)</a></td>
+          <td>Research &amp; Development</td>
+          <td>Europe (non-DE)</td>
+          <td>English Mentioned</td>
+          <td><span class="clf-badge clf-strong-fit">Strong Fit</span></td>
+          <td><span style="color:#22c55e;font-weight:700">82</span></td>
+          <td>High</td>
+          <td><a href="https://careers.teamviewer.com/jobs/7616017-work-student-platform-operations-all-genders" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="siltronic students and graduates open positions in germany germany german mentioned" data-country="Germany" data-language="German Mentioned">
+          <td>Siltronic</td>
+          <td><a href="https://www.siltronic.com/en/career/students-and-graduates.html" target="_blank">Students and Graduates</a></td>
+          <td>Open positions in Germany</td>
+          <td>Germany</td>
+          <td>German Mentioned</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#f59e0b;font-weight:700">54</span></td>
+          <td>High</td>
+          <td><a href="https://www.siltronic.com/en/career/students-and-graduates.html" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="carl zeiss meditec digital innovations developing digital solutions today that will move the world tomorrow.  germany not specified" data-country="Germany" data-language="Not specified">
+          <td>Carl Zeiss Meditec</td>
+          <td><a href="https://www.zeiss.com/career/en/areas-of-expertise/digital-innovations.html" target="_blank">Digital Innovations Developing digital solutions today that will move the world tomorrow.</a></td>
+          <td></td>
+          <td>Germany</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#f59e0b;font-weight:700">54</span></td>
+          <td>Medium</td>
+          <td><a href="https://www.zeiss.com/career/en/areas-of-expertise/digital-innovations.html" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="teamviewer frontend web developer (all genders) research &amp; development europe (non-de) not specified" data-country="Europe (non-DE)" data-language="Not specified">
+          <td>TeamViewer</td>
+          <td><a href="https://careers.teamviewer.com/jobs/7667165-frontend-web-developer-all-genders" target="_blank">Frontend Web Developer (all genders)</a></td>
+          <td>Research &amp; Development</td>
+          <td>Europe (non-DE)</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#f59e0b;font-weight:700">50</span></td>
+          <td>High</td>
+          <td><a href="https://careers.teamviewer.com/jobs/7667165-frontend-web-developer-all-genders" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="infineon technologies students &amp; graduates  germany not specified" data-country="Germany" data-language="Not specified">
+          <td>Infineon Technologies</td>
+          <td><a href="https://www.infineon.com/careers/students-graduates" target="_blank">Students &amp; Graduates</a></td>
+          <td></td>
+          <td>Germany</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#f59e0b;font-weight:700">48</span></td>
+          <td>Medium</td>
+          <td><a href="https://www.infineon.com/careers/students-graduates" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="adtran network management and automation  germany not specified" data-country="Germany" data-language="Not specified">
+          <td>Adtran</td>
+          <td><a href="https://www.adtran.com/en/products-and-services/network-management-and-automation" target="_blank">Network management and automation</a></td>
+          <td></td>
+          <td>Germany</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#f59e0b;font-weight:700">47</span></td>
+          <td>Medium</td>
+          <td><a href="https://www.adtran.com/en/products-and-services/network-management-and-automation" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="atoss software se digital workforce management  germany not specified" data-country="Germany" data-language="Not specified">
+          <td>Atoss Software SE</td>
+          <td><a href="https://www.atoss.com/en/solutions/digital-workforce-management" target="_blank">Digital Workforce Management</a></td>
+          <td></td>
+          <td>Germany</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#f59e0b;font-weight:700">47</span></td>
+          <td>Medium</td>
+          <td><a href="https://www.atoss.com/en/solutions/digital-workforce-management" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="bechtle digitales büro der digitale arbeitsplatz – auch digital office genannt – stellt tools, software germany not specified" data-country="Germany" data-language="Not specified">
+          <td>Bechtle</td>
+          <td><a href="https://www.bechtle.com/it-loesungen/modern-workplace/digital-office" target="_blank">Digitales Büro</a></td>
+          <td>Der digitale Arbeitsplatz – auch Digital Office genannt – stellt Tools, Software</td>
+          <td>Germany</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#6b7280;font-weight:700">41</span></td>
+          <td>High</td>
+          <td><a href="https://www.bechtle.com/it-loesungen/modern-workplace/digital-office" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="infineon technologies network switches for ai data centers and server racks  germany not specified" data-country="Germany" data-language="Not specified">
+          <td>Infineon Technologies</td>
+          <td><a href="https://www.infineon.com/application/network-switches-for-ai-server-racks" target="_blank">Network switches for AI data centers and server racks</a></td>
+          <td></td>
+          <td>Germany</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#6b7280;font-weight:700">40</span></td>
+          <td>Medium</td>
+          <td><a href="https://www.infineon.com/application/network-switches-for-ai-server-racks" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="aixtron software development  germany not specified" data-country="Germany" data-language="Not specified">
+          <td>Aixtron</td>
+          <td><a href="https://www.aixtron.com/en/careers/our-departments/software-development" target="_blank">Software Development</a></td>
+          <td></td>
+          <td>Germany</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#6b7280;font-weight:700">39</span></td>
+          <td>Medium</td>
+          <td><a href="https://www.aixtron.com/en/careers/our-departments/software-development" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="carl zeiss meditec project management &amp; engineering executing successful projects. and leading people.  germany not specified" data-country="Germany" data-language="Not specified">
+          <td>Carl Zeiss Meditec</td>
+          <td><a href="https://www.zeiss.com/career/en/areas-of-expertise/project-management-engineering.html" target="_blank">Project Management &amp; Engineering Executing successful projects. And leading people.</a></td>
+          <td></td>
+          <td>Germany</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#6b7280;font-weight:700">39</span></td>
+          <td>Medium</td>
+          <td><a href="https://www.zeiss.com/career/en/areas-of-expertise/project-management-engineering.html" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="carl zeiss meditec sitio web global (español)  germany not specified" data-country="Germany" data-language="Not specified">
+          <td>Carl Zeiss Meditec</td>
+          <td><a href="https://www.zeiss.com/career/es/home.html" target="_blank">Sitio web global (Español)</a></td>
+          <td></td>
+          <td>Germany</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#6b7280;font-weight:700">39</span></td>
+          <td>Medium</td>
+          <td><a href="https://www.zeiss.com/career/es/home.html" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="carl zeiss meditec site web international (français)  germany not specified" data-country="Germany" data-language="Not specified">
+          <td>Carl Zeiss Meditec</td>
+          <td><a href="https://www.zeiss.com/career/fr/home.html" target="_blank">Site web international (Français)</a></td>
+          <td></td>
+          <td>Germany</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#6b7280;font-weight:700">36</span></td>
+          <td>Medium</td>
+          <td><a href="https://www.zeiss.com/career/fr/home.html" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="sma solar technology technical sales engineer home &amp; business solutions  germany not specified" data-country="Germany" data-language="Not specified">
+          <td>SMA Solar Technology</td>
+          <td><a href="https://www.sma.de/job/Mechelen-Technical-Sales-Engineer-Home-&amp;-Business-Solutions-2800/1277612901/" target="_blank">Technical Sales Engineer Home &amp; Business Solutions</a></td>
+          <td></td>
+          <td>Germany</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#6b7280;font-weight:700">36</span></td>
+          <td>Medium</td>
+          <td><a href="https://www.sma.de/job/Mechelen-Technical-Sales-Engineer-Home-&amp;-Business-Solutions-2800/1277612901/" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="sma solar technology solution manager digital services  germany not specified" data-country="Germany" data-language="Not specified">
+          <td>SMA Solar Technology</td>
+          <td><a href="https://www.sma.de/job/Amersfoort-Solution-Manager-Digital-Services-3818-LE/1377555933/" target="_blank">Solution Manager Digital Services</a></td>
+          <td></td>
+          <td>Germany</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#6b7280;font-weight:700">36</span></td>
+          <td>Medium</td>
+          <td><a href="https://www.sma.de/job/Amersfoort-Solution-Manager-Digital-Services-3818-LE/1377555933/" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="bechtle mobiles arbeiten - mobile &amp; client management mobiles arbeiten ▷ remote &amp; flexibel geräte verwalten remote/unknown not specified" data-country="Remote/Unknown" data-language="Not specified">
+          <td>Bechtle</td>
+          <td><a href="https://www.bechtle.com/it-loesungen/modern-workplace/mobility-management" target="_blank">Mobiles Arbeiten - Mobile &amp; Client Management</a></td>
+          <td>Mobiles Arbeiten ▷ Remote &amp; flexibel Geräte verwalten</td>
+          <td>Remote/Unknown</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#6b7280;font-weight:700">35</span></td>
+          <td>High</td>
+          <td><a href="https://www.bechtle.com/it-loesungen/modern-workplace/mobility-management" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="teamviewer android software engineer (all genders) research &amp; development europe (non-de) not specified" data-country="Europe (non-DE)" data-language="Not specified">
+          <td>TeamViewer</td>
+          <td><a href="https://careers.teamviewer.com/jobs/7659337-android-software-engineer-all-genders" target="_blank">Android Software Engineer (all genders)</a></td>
+          <td>Research &amp; Development</td>
+          <td>Europe (non-DE)</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#6b7280;font-weight:700">31</span></td>
+          <td>High</td>
+          <td><a href="https://careers.teamviewer.com/jobs/7659337-android-software-engineer-all-genders" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="kontron mobile private networks  germany german mentioned" data-country="Germany" data-language="German Mentioned">
+          <td>Kontron</td>
+          <td><a href="https://www.kontron.com/en/industries/communications-connectivity/mobile-private-networks-5g" target="_blank">Mobile Private Networks</a></td>
+          <td></td>
+          <td>Germany</td>
+          <td>German Mentioned</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#6b7280;font-weight:700">26</span></td>
+          <td>Medium</td>
+          <td><a href="https://www.kontron.com/en/industries/communications-connectivity/mobile-private-networks-5g" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="bechtle mobile workstations : leistungsstark und transportabel ermöglichen sie remotes arbeiten auf profi-ni remote/unknown not specified" data-country="Remote/Unknown" data-language="Not specified">
+          <td>Bechtle</td>
+          <td><a href="https://www.bechtle.com/shop/hardware/mobile-computing/mobile-workstations--10007010--c" target="_blank">Mobile Workstations</a></td>
+          <td>: Leistungsstark und transportabel ermöglichen sie remotes Arbeiten auf Profi-Ni</td>
+          <td>Remote/Unknown</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#6b7280;font-weight:700">22</span></td>
+          <td>High</td>
+          <td><a href="https://www.bechtle.com/shop/hardware/mobile-computing/mobile-workstations--10007010--c" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="morphosys us biomedical research internship programs  outside europe not specified" data-country="Outside Europe" data-language="Not specified">
+          <td>MorphoSys</td>
+          <td><a href="https://www.morphosys.com/careers/early-careers/us-biomedical-research-internship-programs" target="_blank">US Biomedical Research internship programs</a></td>
+          <td></td>
+          <td>Outside Europe</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#6b7280;font-weight:700">20</span></td>
+          <td>Medium</td>
+          <td><a href="https://www.morphosys.com/careers/early-careers/us-biomedical-research-internship-programs" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="teamviewer team lead, site reliability engineer research &amp; development outside europe not specified" data-country="Outside Europe" data-language="Not specified">
+          <td>TeamViewer</td>
+          <td><a href="https://careers.teamviewer.com/jobs/7653043-team-lead-site-reliability-engineer" target="_blank">Team Lead, Site Reliability Engineer</a></td>
+          <td>Research &amp; Development</td>
+          <td>Outside Europe</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#6b7280;font-weight:700">10</span></td>
+          <td>High</td>
+          <td><a href="https://careers.teamviewer.com/jobs/7653043-team-lead-site-reliability-engineer" target="_blank" class="mini-link">View</a></td>
+        </tr>
+        <tr data-search="qiagen trainee programme  outside europe not specified" data-country="Outside Europe" data-language="Not specified">
+          <td>Qiagen</td>
+          <td><a href="https://www.qiagen.com/de/careers/trainee-programs" target="_blank">Trainee Programme</a></td>
+          <td></td>
+          <td>Outside Europe</td>
+          <td>Not specified</td>
+          <td><span class="clf-badge clf-possible-fit">Possible Fit</span></td>
+          <td><span style="color:#6b7280;font-weight:700">9</span></td>
+          <td>Medium</td>
+          <td><a href="https://www.qiagen.com/de/careers/trainee-programs" target="_blank" class="mini-link">View</a></td>
+        </tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+function populateFilters() {
+  const rows = Array.from(document.querySelectorAll('#allJobsTbody tr'));
+  const cs = document.getElementById('countryFilter');
+  const ls = document.getElementById('languageFilter');
+  [...new Set(rows.map(r => r.dataset.country).filter(Boolean))].sort()
+    .forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; cs.appendChild(o); });
+  [...new Set(rows.map(r => r.dataset.language).filter(Boolean))].sort()
+    .forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; ls.appendChild(o); });
+}
+function filterTable() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const country = document.getElementById('countryFilter').value;
+  const language = document.getElementById('languageFilter').value;
+  document.querySelectorAll('#allJobsTbody tr').forEach(row => {
+    const ok = row.dataset.search.includes(q)
+      && (!country || row.dataset.country === country)
+      && (!language || row.dataset.language === language);
+    row.style.display = ok ? '' : 'none';
+  });
+}
+populateFilters();
+</script>
+</body>
+</html>
